@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "拾光詞屿｜英文單字島",
+  "short_name": "拾光詞屿",
+  "description": "把英文單字收進自己的島嶼相簿。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F8FC",
+  "theme_color": "#DCEBFA",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
