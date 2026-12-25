@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ee">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="拾光詞屿">
 <meta name="description" content="拾光詞屿｜手機版英文單字學習">
 <title>拾光詞屿｜英文單字島</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
@@ -61,14 +65,27 @@ body.dark{--bg:#1e2925;--paper:#293631;--ink:#eef1e9;--muted:#aab6ad;--mint:#354
 .wrongbook-summary{display:flex;align-items:center;gap:9px;padding:13px 15px;margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px}.wrongbook-summary strong{font-size:24px;color:var(--green)}.wrongbook-summary span{font-size:12px;color:var(--muted);flex:1}.wrong-remove{border:0;background:transparent;color:#a76e69;font-size:12px;padding:8px}
 .album-cover{width:100%;border:0;padding:0;text-align:left;background:var(--bg,#f7f4ee);border-radius:14px;overflow:hidden;color:inherit;cursor:pointer;margin-bottom:8px}.album-cover img{display:block;width:100%;height:210px;object-fit:cover}.album-cover .cover-placeholder{height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);font-size:13px}.album-cover-meta{display:flex;justify-content:space-between;padding:10px 12px;font-size:12px;color:var(--muted)}
 .album-modal{position:fixed;inset:0;z-index:30;background:rgba(20,27,24,.84);display:none;overflow:auto;padding:20px 14px calc(30px + env(safe-area-inset-bottom))}.album-modal.open{display:block}.album-modal-inner{max-width:760px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:16px}.album-modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.album-modal-head h3{margin:0}.album-close{border:0;border-radius:50%;width:38px;height:38px;background:var(--mint);color:var(--green);font-size:20px}.album-modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:start;padding:8px 2px 18px}.album-polaroid{margin:0;padding:8px 8px 19px;background:#fffdf7;border-radius:3px;box-shadow:0 5px 16px rgba(20,30,24,.13);transform:rotate(var(--tilt, -1deg));}.album-polaroid:nth-child(3n){--tilt:2deg}.album-polaroid:nth-child(3n + 1){--tilt:-2deg}.album-polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1px}.album-polaroid figcaption{text-align:center;padding:10px 2px 0;font-family:'Playfair Display',serif;font-size:11px;letter-spacing:.08em;color:#65756a}.album-polaroid:nth-child(4n + 2){padding-bottom:10px;border:1px solid #e9e4d8}.album-polaroid:nth-child(4n + 2) figcaption{display:none}.album-polaroid:nth-child(5n){transform:rotate(1deg);padding:5px 5px 14px}.album-polaroid:nth-child(5n) img{aspect-ratio:1/1}.album-modal-inner{box-shadow:0 18px 60px rgba(0,0,0,.2)}
-</style>
 
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#DCEBFA">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="拾光詞屿">
-<link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
+/* Moving mascots — gentle idle motion and quiz reactions */
+.mascot-dock{position:fixed;z-index:8;bottom:calc(10px + env(safe-area-inset-bottom));width:clamp(64px,11vw,112px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+.mascot-dock.guide{left:5px}.mascot-dock.cheer{right:5px}
+.mascot-button{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 5px 8px rgba(53,65,83,.13));transform-origin:50% 85%;animation:mascot-float 3.6s ease-in-out infinite}
+.mascot-dock.cheer .mascot-button{animation-delay:-1.8s}
+.mascot-button img{display:block;width:100%;height:auto;max-height:clamp(84px,18vh,150px);object-fit:contain;user-select:none;-webkit-user-drag:none}
+.mascot-bubble{max-width:min(180px,42vw);padding:7px 10px;border:1px solid rgba(153,164,192,.35);border-radius:13px;background:rgba(255,255,255,.94);color:#58677e;font-size:11px;line-height:1.5;text-align:center;box-shadow:0 4px 14px rgba(57,68,88,.1);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .2s,transform .2s;position:absolute;bottom:100%;margin-bottom:5px;pointer-events:none}
+.mascot-dock.guide .mascot-bubble{left:0}.mascot-dock.cheer .mascot-bubble{right:0}
+.mascot-dock.show-message .mascot-bubble{opacity:1;transform:translateY(0) scale(1)}
+.mascot-button:focus-visible{outline:2px solid #8ea8ce;outline-offset:4px;border-radius:18px}
+.mascot-button.is-cheering{animation:mascot-cheer .72s ease-in-out 2}
+.mascot-button.is-worried{animation:mascot-wiggle .55s ease-in-out 2}
+@keyframes mascot-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes mascot-cheer{0%,100%{transform:translateY(0) scale(1) rotate(0)}35%{transform:translateY(-17px) scale(1.07) rotate(-5deg)}70%{transform:translateY(-4px) scale(1.03) rotate(5deg)}}
+@keyframes mascot-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@media(max-width:420px){.mascot-dock{width:62px;bottom:calc(7px + env(safe-area-inset-bottom))}.mascot-button img{max-height:92px}.mascot-bubble{font-size:10px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.mascot-button,.mascot-button.is-cheering,.mascot-button.is-worried{animation:none!important}.mascot-bubble{transition:none}}
+
+</style>
+</head>
 <body>
 <div class="app-shell">
   <header class="topbar">
@@ -327,10 +344,57 @@ renderWrongBook();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("拾光詞屿 PWA 已啟用"))
-      .catch((error) => console.warn("PWA 暫時無法啟用：", error));
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((error) => {
+      console.error("PWA service worker registration failed:", error);
+    });
   });
 }
-</script></body>
+</script>
+
+<!-- 拾光詞嶼吉祥物 -->
+<div class="mascot-dock guide" id="mascotGuide">
+  <div class="mascot-bubble" aria-live="polite">今天也一起慢慢累積單字吧！</div>
+  <button class="mascot-button" type="button" aria-label="詞嶼導覽員：顯示學習鼓勵">
+    <img src="./mascot-guide.png" alt="深色頭髮皇冠吉祥物" loading="eager">
+  </button>
+</div>
+<div class="mascot-dock cheer" id="mascotCheer">
+  <div class="mascot-bubble" aria-live="polite">你可以的！一步一步來。</div>
+  <button class="mascot-button" type="button" aria-label="學習應援員：顯示鼓勵">
+    <img src="./mascot-cheer.webp" alt="粉色頭髮吉祥物" loading="eager">
+  </button>
+</div>
+<script>
+(function(){
+ const guide=document.getElementById('mascotGuide');
+ const cheer=document.getElementById('mascotCheer');
+ if(!guide||!cheer)return;
+ const messages={guide:['今天也一起慢慢累積單字吧！','不用急，記住一個也是進步。','準備好探索下一個單字了嗎？'],cheer:['你可以的！一步一步來。','休息一下也沒關係，再繼續加油！','每一次練習都在累積實力。']};
+ function say(dock, text){
+   const bubble=dock.querySelector('.mascot-bubble');
+   bubble.textContent=text;dock.classList.add('show-message');
+   clearTimeout(dock._messageTimer);
+   dock._messageTimer=setTimeout(()=>dock.classList.remove('show-message'),3200);
+ }
+ [guide,cheer].forEach((dock,i)=>dock.querySelector('button').addEventListener('click',()=>{
+   const list=messages[i?'cheer':'guide'];say(dock,list[Math.floor(Math.random()*list.length)]);
+ }));
+ const feedback=document.getElementById('quizFeedback');
+ if(feedback){
+   let previous='';
+   new MutationObserver(()=>{
+     const value=feedback.textContent.trim();if(!value){previous='';return;}if(value===previous)return;previous=value;
+     const good=value.includes('答對了')||value.includes('達到 90%')||value.includes('解鎖成功');
+     const target=cheer.querySelector('.mascot-button');
+     target.classList.remove('is-cheering','is-worried');void target.offsetWidth;
+     if(good){target.classList.add('is-cheering');say(cheer,'答對了！繼續保持 ✨');}
+     else if(value.includes('正確答案')){target.classList.add('is-worried');say(cheer,'沒關係，記住這個單字就有收穫！');}
+   }).observe(feedback,{childList:true,characterData:true,subtree:true});
+ }
+ const picker=document.getElementById('photoUnlockPicker');
+ if(picker){new MutationObserver(()=>{if(picker.textContent.includes('解鎖成功')){[guide,cheer].forEach(d=>{const b=d.querySelector('.mascot-button');b.classList.remove('is-cheering');void b.offsetWidth;b.classList.add('is-cheering');});say(guide,'新的回憶收藏成功！');say(cheer,'恭喜解鎖！快去相簿看看吧！');}}).observe(picker,{childList:true,subtree:true});}
+})();
+</script>
+
+</body>
 </html>
